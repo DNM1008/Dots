@@ -16,6 +16,7 @@ Leader key: `<Space>` · Local leader: `\` (default)
 | Key | Action |
 |-----|--------|
 | `<C-h/j/k/l>` | Move to split (also across tmux panes) |
+| `<C-\>` | Previous split / tmux pane |
 | `<A-h/j/k/l>` | Swap split in direction |
 | `<A-Left/Right>` | Resize vertical (normal and terminal mode) |
 | `<A-Up/Down>` | Resize horizontal (normal and terminal mode) |
@@ -54,6 +55,8 @@ Leader key: `<Space>` · Local leader: `\` (default)
 |-----|--------|
 | `<leader>d` | Drag file(s) out (ripdrag) |
 | `<leader>P` | Play video fullscreen (kitty overlay) |
+| `<leader>as` | Add file to Claude context |
+| `g?` | nvim-tree help (default keys) |
 
 ## Find (`<leader>f`)
 
@@ -64,6 +67,12 @@ Leader key: `<Space>` · Local leader: `\` (default)
 | `<leader>fr` | Recent files |
 | `<leader>fs` | Live grep |
 | `<leader>fc` | Grep word under cursor |
+
+### Inside Telescope (insert mode)
+| Key | Action |
+|-----|--------|
+| `<C-j>` / `<C-k>` | Next/previous result |
+| `<C-q>` | Send selection to quickfix |
 
 ## Code (`<leader>c`)
 
@@ -83,6 +92,16 @@ Leader key: `<Space>` · Local leader: `\` (default)
 | `gR` | Go to references |
 | `K` | Hover docs (nvim default) |
 | `[d` / `]d` | Previous/next diagnostic (nvim default) |
+| `gc{motion}` / `gcc` | Toggle comment (nvim built-in) |
+
+### Completion (insert mode)
+| Key | Action |
+|-----|--------|
+| `<C-Space>` | Open completion menu |
+| `<C-j>` / `<C-k>` | Next/previous item |
+| `<C-f>` / `<C-b>` | Scroll docs |
+| `<CR>` | Confirm selected item |
+| `<C-e>` | Close menu |
 
 ## Diagnostics (`<leader>x`)
 
@@ -130,6 +149,17 @@ Jump with `]`/`[` (start) and `]`/`[` + uppercase (end):
 | `<leader>mp` / `<leader>mP` | Swap property with next/previous |
 | `<leader>mf` / `<leader>mF` | Swap function with next/previous |
 
+## Editing operators
+
+| Key | Action |
+|-----|--------|
+| `s{motion}` / `ss` / `S` | Replace motion / line / to end of line with yanked text |
+| `s` (visual) | Replace selection with yanked text |
+| `ys{motion}{char}` / `yss` | Add surround / around line |
+| `cs{old}{new}` / `ds{char}` | Change / delete surround |
+| `S{char}` (visual) | Surround selection |
+| `w` `b` `e` `iw` `aw` | Word motions stop at camelCase and `_` |
+
 ## Git (`<leader>g`)
 
 | Key | Action |
@@ -150,6 +180,14 @@ Jump with `]`/`[` (start) and `]`/`[` + uppercase (end):
 | `<leader>as` | Send selection to Claude (visual) |
 | `<leader>aa` | Accept diff |
 | `<leader>ad` | Deny diff |
+
+### Inside the Claude terminal
+| Key | Action |
+|-----|--------|
+| `<Esc>` | Sent to Claude (interrupt) |
+| `<C-S-c>` | Leave terminal mode; in visual, copy to clipboard |
+| `<C-S-v>` | Paste clipboard into Claude |
+| `p` (normal) | Paste clipboard into Claude, back to terminal mode |
 
 ## Lazy / Mason (`<leader>l`)
 
@@ -193,12 +231,26 @@ In `.norg` files, Neorg's own keys sit under the local leader: `\t` todo states,
 | Key | Action |
 |-----|--------|
 | `<leader>vc` | Toggle CSV view (CSV files) |
+| `<Tab>` / `<S-Tab>` | Next/previous field (CSV) |
+| `<Enter>` / `<S-Enter>` | Next/previous row (CSV) |
+| `if` / `af` | Inner/outer field (CSV) |
 
 ## Zen (`<leader>z`)
 
 | Key | Action |
 |-----|--------|
 | `<leader>zz` | Zen mode |
+
+## PDF
+
+Opening a `.pdf` shows it page by page.
+
+| Key | Action |
+|-----|--------|
+| `J` / `<PageDown>` | Next page |
+| `K` / `<PageUp>` | Previous page |
+| `gg` / `G` | First/last page |
+| `gz` | Open in zathura |
 
 ## Video
 
@@ -210,6 +262,14 @@ Opening a video file (mp4, mkv, webm, mov, avi, m4v) plays it in that window.
 | `q` | Stop |
 | `h` / `l` | Seek -5s / +5s |
 | `m` | Mute |
+
+## Dashboard (no files given)
+
+| Key | Action |
+|-----|--------|
+| `e` | New file |
+| `SPC ee` / `SPC ff` / `SPC fs` | Explorer / find file / find word |
+| `q` | Quit |
 
 ## Misc
 
