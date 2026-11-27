@@ -39,7 +39,7 @@ Leader key: `<Space>` · Local leader: `\` (default)
 | `<leader><CR>h` | Open horizontal terminal |
 | `<leader><CR>v` | Open vertical terminal |
 | `<Esc>` | Normal mode (in terminal; in the Claude terminal it goes to Claude) |
-| `<C-S-c>` | Normal mode in the Claude terminal |
+| `<Esc><Esc>` | Normal mode in the Claude terminal |
 
 ## Explorer (`<leader>e`)
 
@@ -172,6 +172,8 @@ Jump with `]`/`[` (start) and `]`/`[` + uppercase (end):
 |-----|--------|
 | `<leader>ac` | Toggle Claude |
 | `<leader>an` | New Claude chat |
+| `<leader>ap` | Swap to previous Claude chat |
+| `<leader>aq` / `<leader>ZZ` | Close Claude chat |
 | `<leader>aC` | Continue last Claude session |
 | `<leader>af` | Focus Claude |
 | `<leader>ar` | Resume Claude (pick session) |
@@ -185,9 +187,9 @@ Jump with `]`/`[` (start) and `]`/`[` + uppercase (end):
 | Key | Action |
 |-----|--------|
 | `<Esc>` | Sent to Claude (interrupt) |
-| `<C-S-c>` | Leave terminal mode; in visual, copy to clipboard |
-| `<C-S-v>` | Paste clipboard into Claude |
+| `<Esc><Esc>` | Leave terminal mode (`y` copies to clipboard) |
 | `p` (normal) | Paste clipboard into Claude, back to terminal mode |
+| `ZZ` (normal) | Close Claude chat |
 
 ## Lazy / Mason (`<leader>l`)
 

@@ -227,7 +227,9 @@ auto-rename.
 | Key | Mode | Action |
 |-----|------|--------|
 | `<leader>ac` | n | Toggle Claude terminal |
-| `<leader>an` | n | New chat (kills the running one first) |
+| `<leader>an` | n | New chat (ends the running one, remembered for `<leader>ap`) |
+| `<leader>ap` | n | Swap back to the previous chat |
+| `<leader>aq` / `<leader>ZZ` | n | Close the chat |
 | `<leader>aC` | n | Continue last session |
 | `<leader>ar` | n | Resume — pick a session |
 | `<leader>af` | n | Focus Claude |
@@ -241,9 +243,8 @@ Inside the Claude terminal:
 | Key | Mode | Action |
 |-----|------|--------|
 | `<Esc>` | t | Sent to Claude (interrupts it) |
-| `<C-S-c>` | t | Leave terminal mode |
-| `<C-S-c>` | v | Copy selection to system clipboard |
-| `<C-S-v>` | t | Paste clipboard into Claude |
+| `<Esc><Esc>` | t | Leave terminal mode (normal mode; `y` copies to system clipboard) |
+| `ZZ` | n | Close the chat |
 | `p` | n | Paste clipboard into Claude and re-enter terminal mode |
 
 ### Git — `<leader>g`

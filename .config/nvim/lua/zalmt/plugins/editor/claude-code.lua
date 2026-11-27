@@ -1,15 +1,36 @@
--- simple_toggle (plain `:ClaudeCode`) only hides/shows the existing terminal and
--- ignores args while it's alive. Kill the job so the new args actually apply.
-local function fresh_claude(args)
-	local bufnr = require("claudecode.terminal").get_active_terminal_bufnr()
-	if bufnr then
-		local job = vim.b[bufnr].terminal_job_id
-		if job then
-			vim.fn.jobstop(job)
+-- Claude writes each session to <config>/projects/<cwd, non-alphanumerics as ->/<id>.jsonl
+local function newest_session()
+	local root = vim.env.CLAUDE_CONFIG_DIR or vim.fn.expand("~/.claude")
+	local dir = root .. "/projects/" .. vim.fn.getcwd():gsub("[^%w]", "-")
+	local newest, mtime = nil, -1
+	for _, f in ipairs(vim.fn.glob(dir .. "/*.jsonl", false, true)) do
+		local t = vim.fn.getftime(f)
+		if t > mtime then
+			newest, mtime = vim.fn.fnamemodify(f, ":t:r"), t
 		end
-		vim.api.nvim_buf_delete(bufnr, { force = true })
 	end
-	vim.cmd("ClaudeCode" .. (args and " " .. args or ""))
+	return newest
+end
+
+local prev_session
+
+-- The plugin keeps one terminal and ignores args while it's alive, so stop it
+-- (through the plugin, so its state stays consistent) before starting with new args.
+local function restart(args)
+	local term = require("claudecode.terminal")
+	if term.get_active_terminal_bufnr() then
+		prev_session = newest_session()
+		term.close()
+	end
+	term.open({}, args)
+end
+
+local function swap_session()
+	if not prev_session then
+		vim.notify("No previous Claude session", vim.log.levels.WARN)
+		return
+	end
+	restart("--resume " .. prev_session)
 end
 
 return {
@@ -24,12 +45,8 @@ return {
 				local buf = ev.buf
 				local opts = { buffer = buf, silent = true }
 
-				-- Esc goes to Claude (interrupts it); leave terminal mode with Ctrl+Shift+C
-				vim.keymap.set("t", "<Esc>", "<Esc>", opts)
-
-				-- Ctrl+Shift+C: exit terminal mode so you can visually select and yank
-				vim.keymap.set("t", "<C-S-c>", "<C-\\><C-n>", opts)
-				vim.keymap.set("v", "<C-S-c>", '"+y', opts)
+				-- Snacks' default: <Esc> goes to Claude, <Esc><Esc> (within 200ms) enters
+				-- normal mode. <C-S-c>/<C-S-v> never reach nvim: kitty uses them for copy/paste.
 
 				local function send_clipboard()
 					local clip = vim.fn.getreg("+")
@@ -39,8 +56,8 @@ return {
 					end
 				end
 
-				-- Ctrl+Shift+V: send clipboard contents directly to the terminal job
-				vim.keymap.set("t", "<C-S-v>", send_clipboard, opts)
+				-- ZZ in normal mode: end the session (default ZZ would try to :x the terminal)
+				vim.keymap.set("n", "ZZ", "<cmd>ClaudeCodeClose<cr>", opts)
 
 				-- p in normal mode: send clipboard to terminal (instead of pasting into buffer)
 				vim.keymap.set("n", "p", function()
@@ -53,10 +70,13 @@ return {
 	keys = {
 		{ "<leader>a", nil, desc = "Claude Code" },
 		{ "<leader>ac", "<cmd>ClaudeCode<cr>", desc = "Toggle Claude" },
-		{ "<leader>an", function() fresh_claude() end, desc = "New Claude chat" },
+		{ "<leader>an", function() restart() end, desc = "New Claude chat" },
+		{ "<leader>ap", swap_session, desc = "Swap to previous Claude chat" },
+		{ "<leader>aq", "<cmd>ClaudeCodeClose<cr>", desc = "Close Claude chat" },
+		{ "<leader>ZZ", "<cmd>ClaudeCodeClose<cr>", desc = "Close Claude chat" },
 		{ "<leader>af", "<cmd>ClaudeCodeFocus<cr>", desc = "Focus Claude" },
-		{ "<leader>ar", function() fresh_claude("--resume") end, desc = "Resume Claude (pick session)" },
-		{ "<leader>aC", function() fresh_claude("--continue") end, desc = "Continue last Claude session" },
+		{ "<leader>ar", function() restart("--resume") end, desc = "Resume Claude (pick session)" },
+		{ "<leader>aC", function() restart("--continue") end, desc = "Continue last Claude session" },
 		{ "<leader>am", "<cmd>ClaudeCodeSelectModel<cr>", desc = "Select Claude model" },
 		{ "<leader>ab", "<cmd>ClaudeCodeAdd %<cr>", desc = "Add current buffer" },
 		{ "<leader>as", "<cmd>ClaudeCodeSend<cr>", mode = "v", desc = "Send to Claude" },
