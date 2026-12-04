@@ -52,6 +52,7 @@ Provider=simonstalenhag
 
 [Containments][430]
 ItemGeometries-0x0=
+ItemGeometries-2048x1280=
 ItemGeometries-2560x1440=
 ItemGeometriesHorizontal=
 activityId=5ef2ee71-72e9-4d27-a6ea-2c4352b057a0
@@ -358,10 +359,10 @@ DialogWidth=810
 
 [Containments][553][Applets][558][General]
 disabledStatusNotifiers=zero-trust-client
-extraItems=org.kde.plasma.cameraindicator,org.kde.plasma.printmanager,org.kde.plasma.devicenotifier,org.kde.plasma.mediacontroller,org.kde.plasma.bluetooth,org.kde.plasma.brightness,org.kde.plasma.notifications,org.kde.plasma.volume,org.kde.plasma.keyboardindicator,org.kde.plasma.networkmanagement,org.kde.plasma.battery,org.kde.plasma.vault,optimus-gpu-switcher,org.kde.plasma.weather,org.kde.plasma.clipboard,org.kde.plasma.dwellclicker,org.kde.kupapplet
+extraItems=org.kde.plasma.cameraindicator,org.kde.plasma.printmanager,org.kde.plasma.devicenotifier,org.kde.plasma.mediacontroller,org.kde.plasma.bluetooth,org.kde.plasma.notifications,org.kde.plasma.volume,org.kde.plasma.keyboardindicator,org.kde.plasma.networkmanagement,org.kde.plasma.battery,org.kde.plasma.vault,optimus-gpu-switcher,org.kde.plasma.weather,org.kde.plasma.clipboard,org.kde.plasma.dwellclicker,org.kde.kupapplet,org.kde.plasma.brightness
 iconSpacing=1
 knownItems=org.kde.plasma.cameraindicator,org.kde.plasma.printmanager,org.kde.plasma.devicenotifier,org.kde.plasma.mediacontroller,org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.bluetooth,org.kde.plasma.brightness,org.kde.plasma.notifications,org.kde.plasma.volume,org.kde.plasma.keyboardlayout,org.kde.plasma.keyboardindicator,org.kde.plasma.weather,org.kde.plasma.clipboard,org.kde.plasma.networkmanagement,org.kde.plasma.manage-inputmethod,org.kde.plasma.vault,optimus-gpu-switcher,org.kde.plasma.dwellclicker,org.kde.kupapplet
-shownItems=org.kde.plasma.keyboardindicator,org.kde.plasma.networkmanagement,org.kde.plasma.battery,org.kde.plasma.weather,Fcitx,org.kde.plasma.clipboard
+shownItems=org.kde.plasma.keyboardindicator,org.kde.plasma.networkmanagement,org.kde.plasma.battery,org.kde.plasma.weather,Fcitx,org.kde.plasma.clipboard,org.kde.plasma.brightness
 
 [Containments][553][Applets][579]
 immutability=1
@@ -571,3 +572,4 @@ AppletOrder=625;624;626;623;605
 
 [ScreenMapping]
 itemsOnDisabledScreens=
+screenMapping=

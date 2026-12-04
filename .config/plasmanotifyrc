@@ -4,6 +4,9 @@ Seen=true
 [Applications][firefox]
 Seen=true
 
+[Applications][kitty]
+Seen=true
+
 [Applications][org.qbittorrent.qBittorrent]
 Seen=true
 
@@ -21,4 +24,4 @@ WhenFullscreen=false
 WhenScreensMirrored=false
 
 [Notifications]
-PopupPosition=TopCenter
+PopupPosition=BottomCenter
