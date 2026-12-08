@@ -384,6 +384,11 @@ installs it on first open. Highlighting is skipped for files over 100 KB.
   `site/parser` (luarocks and nvim-treesitter can't build them here).
 - **Jupyter** (nvjup): opening `.ipynb` gives a notebook editor; rich
   output shown through awrit (electron, built by lazy on install).
+- **Word** (nvim-docx): `.docx .docm .dotx .dotm .doc .dot` open as
+  Markdown; `:w` writes Word back, unchanged blocks byte for byte (`.doc`
+  saves a `.docx` alongside). `:DocxPreview` live browser preview,
+  `:DocxInfo`, `:DocxExportMarkdown`, `:DocxFromMarkdown`. Pure Lua, no
+  pandoc.
 - **PDF**: pages rasterised with `pdftoppm` at 150 dpi, cached in
   `stdpath("cache")/pdfview`, shown with Snacks image; statusline shows
   `file — page N/M`. Fast page presses are debounced.
