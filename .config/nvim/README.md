@@ -247,6 +247,9 @@ Inside the Claude terminal:
 | `ZZ` | n | Close the chat |
 | `p` | n | Paste clipboard into Claude and re-enter terminal mode |
 
+Claude starts with `COLORTERM=truecolor`: nvim's `:terminal` drops it, and
+without it Claude falls back to 256 colours.
+
 ### Git — `<leader>g`
 
 | Key | Action |

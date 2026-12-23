@@ -37,7 +37,10 @@ return {
 	"coder/claudecode.nvim",
 	dependencies = { "folke/snacks.nvim" },
 	config = function()
-		require("claudecode").setup({})
+		require("claudecode").setup({
+			-- nvim's :terminal clears COLORTERM, so Claude falls back to 256 colours
+			env = { COLORTERM = "truecolor" },
+		})
 
 		vim.api.nvim_create_autocmd("TermOpen", {
 			pattern = "*claude*",
