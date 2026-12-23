@@ -291,8 +291,9 @@ In `.norg` buffers Neorg's own keys sit under `\` (which-key labels them):
 | `<leader>pz` | Zoom diagram / image under cursor (vellum) |
 | `<leader>pp` | Render `foo.md` → `foo.pdf` next to it with pandoc (`--defaults pdf`, resources resolved from the file's dir) |
 
-Markdown is also rendered in-buffer (render-markdown); LaTeX renders as
-images via Snacks.
+The preview opens in a split beside the source. Markdown files are not
+rendered in-buffer; render-markdown is kept only for notebook Markdown
+cells (nvjup). Images and LaTeX still render inline via Snacks.
 
 ### CSV — `<leader>v`
 
