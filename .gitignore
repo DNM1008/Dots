@@ -66,10 +66,10 @@
 !.config/qtile
 !.config/reflector-simple-free-params.txt
 !.config/spectacle.notifyrc
-!.config/spectaclerc
 !.config/starship.toml
 !.config/systemd
 !.config/Thunar
+.config/Thunar/accels.scm
 !.config/user-dirs.dirs
 !.config/user-dirs.locale
 !.config/wgetrc
