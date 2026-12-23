@@ -13,6 +13,8 @@ return {
 				assert(r.code == 0, table.concat(cmd, " ") .. " failed:\n" .. (r.stderr or ""))
 			end
 			run({ "./setup.sh" })
+			-- bun install rewrites bun.lock; a dirty tree makes lazy refuse to update
+			run({ "git", "checkout", "--", "bun.lock" })
 			-- electron's postinstall (extract-zip) stops after the first file on
 			-- recent node/bun; unpack its verified cached zip with unzip instead
 			local electron = plugin.dir .. "/node_modules/electron"
