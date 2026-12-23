@@ -391,7 +391,8 @@ installs it on first open. Highlighting is skipped for files over 100 KB.
   Markdown; `:w` writes Word back, unchanged blocks byte for byte (`.doc`
   saves a `.docx` alongside). `:DocxPreview` live browser preview,
   `:DocxInfo`, `:DocxExportMarkdown`, `:DocxFromMarkdown`. Pure Lua, no
-  pandoc.
+  pandoc. `after/plugin/docx-zip.lua` keeps Neovim 0.13's zip plugin off
+  Word files (nvim-docx only detaches the old one).
 - **PDF**: pages rasterised with `pdftoppm` at 150 dpi, cached in
   `stdpath("cache")/pdfview`, shown with Snacks image; statusline shows
   `file — page N/M`. Fast page presses are debounced.
