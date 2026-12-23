@@ -1,0 +1,14 @@
+[General]
+clipboardGroup=PostScreenshotCopyImage
+ocrLanguages=tessdata/osd
+
+[GuiConfig]
+videoIncludePointer=false
+
+[ImageSave]
+imageSaveLocation=
+translatedScreenshotsFolder=Screenshots
+
+[VideoSave]
+translatedScreencastsFolder=Screencasts
+

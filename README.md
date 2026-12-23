@@ -120,7 +120,7 @@ You can either use symlinks or copy the config files straight over
 on commit via `.gitattributes`. After cloning, register the filter:
 
 ```sh
-git config filter.strip-paths.clean "sed -E '/^Image=.*\/home\//d; /^(lastImageSaveLocation|videoSaveLocation)=/d'"
+git config filter.strip-paths.clean "sed -E '/^Image=.*\/home\//d; /^(lastImageSaveLocation|lastImageSaveAsLocation|videoSaveLocation)=/d'"
 git config filter.strip-paths.smudge cat
 ```
 

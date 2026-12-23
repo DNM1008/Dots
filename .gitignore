@@ -66,6 +66,7 @@
 !.config/qtile
 !.config/reflector-simple-free-params.txt
 !.config/spectacle.notifyrc
+!.config/spectaclerc
 !.config/starship.toml
 !.config/systemd
 !.config/Thunar
